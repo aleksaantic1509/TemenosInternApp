@@ -1,3 +1,4 @@
-2026-03-13 19:07:57.548 DEBUG [reactor-http-nio-3] o.T.controller.TestController - Endpoint /test called
-2026-03-13 19:08:04.894 INFO  [SpringApplicationShutdownHook] o.s.b.reactor.netty.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-03-13 19:08:04.897 INFO  [netty-shutdown] o.s.b.reactor.netty.GracefulShutdown - Graceful shutdown complete
+2026-03-13 19:16:41.629 DEBUG [reactor-http-nio-3] o.T.controller.TestController - Endpoint /test called
+2026-03-13 19:16:45.115 DEBUG [reactor-http-nio-3] o.T.controller.TestController - Endpoint /test called
+2026-03-13 19:16:59.406 INFO  [SpringApplicationShutdownHook] o.s.b.reactor.netty.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-13 19:16:59.409 INFO  [netty-shutdown] o.s.b.reactor.netty.GracefulShutdown - Graceful shutdown complete
