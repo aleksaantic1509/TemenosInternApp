@@ -10,4 +10,5 @@ public class TemenosAppApplication {
 		SpringApplication.run(TemenosAppApplication.class, args);
 	}
 
+
 }
