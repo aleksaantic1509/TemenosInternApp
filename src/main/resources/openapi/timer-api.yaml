@@ -1,0 +1,287 @@
+openapi: 3.0.3
+info:
+  title: Timer Scheduler API
+  version: 1.0.0
+  description: API for managing timers
+
+paths:
+  /timers:
+    post:
+      summary: Create timer
+      description: Creates a new timer
+      operationId: createTimer
+      requestBody:
+        required: true
+        description: Request body for creating a timer
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTimerRequest'
+            examples:
+              validRequest:
+                summary: Valid create timer request
+                value:
+                  delay: 30
+      responses:
+        '201':
+          description: Timer created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Timer'
+              examples:
+                createdTimer:
+                  summary: Successfully created timer
+                  value:
+                    timerId: "123e4567-e89b-12d3-a456-426614174000"
+                    created: 1710000000000
+                    delay: 30
+        '400':
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                validationError:
+                  summary: Invalid delay value
+                  value:
+                    errorCode: VALIDATION_ERROR
+                    message: Delay must be greater than or equal to 1
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                internalServerError:
+                  summary: Unexpected server error
+                  value:
+                    errorCode: INTERNAL_SERVER_ERROR
+                    message: Unexpected server error occurred
+
+    get:
+      summary: Get all timers
+      description: Returns all timers
+      operationId: getAllTimers
+      responses:
+        '200':
+          description: Timers returned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimerList'
+              examples:
+                timersList:
+                  summary: List of timers
+                  value:
+                    - timerId: "123e4567-e89b-12d3-a456-426614174000"
+                      created: 1710000000000
+                      delay: 30
+                    - timerId: "223e4567-e89b-12d3-a456-426614174111"
+                      created: 1710000005000
+                      delay: 60
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                internalServerError:
+                  summary: Unexpected server error
+                  value:
+                    errorCode: INTERNAL_SERVER_ERROR
+                    message: Unexpected server error occurred
+
+  /timers/{timerId}:
+    get:
+      summary: Get timer by id
+      description: Returns a timer with the specified id
+      operationId: getTimer
+      parameters:
+        - name: timerId
+          in: path
+          required: true
+          description: Unique identifier of the timer
+          schema:
+            $ref: '#/components/schemas/TimerId'
+          example: "123e4567-e89b-12d3-a456-426614174000"
+      responses:
+        '200':
+          description: Timer found successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Timer'
+              examples:
+                foundTimer:
+                  summary: Existing timer
+                  value:
+                    timerId: "123e4567-e89b-12d3-a456-426614174000"
+                    created: 1710000000000
+                    delay: 30
+        '400':
+          description: Invalid timer id supplied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                validationError:
+                  summary: Invalid UUID format
+                  value:
+                    errorCode: VALIDATION_ERROR
+                    message: Invalid timer id supplied
+        '404':
+          description: Timer not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                notFound:
+                  summary: Timer does not exist
+                  value:
+                    errorCode: TIMER_NOT_FOUND
+                    message: Timer with the given id was not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                internalServerError:
+                  summary: Unexpected server error
+                  value:
+                    errorCode: INTERNAL_SERVER_ERROR
+                    message: Unexpected server error occurred
+
+    delete:
+      summary: Delete timer
+      description: Deletes a timer with the specified id
+      operationId: deleteTimer
+      parameters:
+        - name: timerId
+          in: path
+          required: true
+          description: Unique identifier of the timer
+          schema:
+            $ref: '#/components/schemas/TimerId'
+          example: "123e4567-e89b-12d3-a456-426614174000"
+      responses:
+        '204':
+          description: Timer deleted successfully
+        '400':
+          description: Invalid timer id supplied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                validationError:
+                  summary: Invalid UUID format
+                  value:
+                    errorCode: VALIDATION_ERROR
+                    message: Invalid timer id supplied
+        '404':
+          description: Timer not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                notFound:
+                  summary: Timer does not exist
+                  value:
+                    errorCode: TIMER_NOT_FOUND
+                    message: Timer with the given id was not found
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                internalServerError:
+                  summary: Unexpected server error
+                  value:
+                    errorCode: INTERNAL_SERVER_ERROR
+                    message: Unexpected server error occurred
+
+components:
+  schemas:
+    TimerId:
+      type: string
+      format: uuid
+      description: Unique identifier of the timer
+      example: "123e4567-e89b-12d3-a456-426614174000"
+
+    CreatedTimestamp:
+      type: integer
+      format: int64
+      description: Unix timestamp in milliseconds when the timer was created
+      example: 1710000000000
+
+    Delay:
+      type: integer
+      minimum: 1
+      description: Delay in seconds before the timer is triggered
+      example: 30
+
+    Timer:
+      type: object
+      description: Timer object
+      required:
+        - timerId
+        - created
+        - delay
+      properties:
+        timerId:
+          $ref: '#/components/schemas/TimerId'
+        created:
+          $ref: '#/components/schemas/CreatedTimestamp'
+        delay:
+          $ref: '#/components/schemas/Delay'
+
+    TimerList:
+      type: array
+      description: List of timers
+      items:
+        $ref: '#/components/schemas/Timer'
+
+    CreateTimerRequest:
+      type: object
+      description: Request body for creating a timer
+      required:
+        - delay
+      properties:
+        delay:
+          $ref: '#/components/schemas/Delay'
+
+    ErrorCode:
+      type: string
+      description: Application-specific error code
+      enum:
+        - VALIDATION_ERROR
+        - TIMER_NOT_FOUND
+        - INTERNAL_SERVER_ERROR
+
+    ErrorMessage:
+      type: string
+      description: Human-readable error message
+      example: Timer with the given id was not found
+
+    ErrorResponse:
+      type: object
+      description: Error response body
+      required:
+        - errorCode
+        - message
+      properties:
+        errorCode:
+          $ref: '#/components/schemas/ErrorCode'
+        message:
+          $ref: '#/components/schemas/ErrorMessage'
