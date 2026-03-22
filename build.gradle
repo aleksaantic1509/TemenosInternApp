@@ -2,6 +2,7 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '3.5.0'
 	id 'io.spring.dependency-management' version '1.1.7'
+	id 'org.openapi.generator' version '7.20.0'
 }
 
 group = 'orion'
@@ -22,12 +23,48 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter'
 	implementation 'org.springframework.boot:spring-boot-starter-webflux'
 	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.flywaydb:flyway-core'
 	implementation 'org.flywaydb:flyway-database-postgresql'
 	runtimeOnly 'org.postgresql:postgresql'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	implementation 'io.swagger.core.v3:swagger-annotations-jakarta:2.2.31'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	compileOnly 'org.projectlombok:lombok:latest.release'
+	annotationProcessor 'org.projectlombok:lombok:latest.release'
+	implementation 'org.openapitools:jackson-databind-nullable:0.2.6'
+	implementation 'org.springdoc:springdoc-openapi-starter-webflux-ui:2.6.0'
+}
 
+openApiGenerate {
+	generatorName.set("spring")
+	inputSpec.set("$rootDir/src/main/resources/openapi/timer-api.yaml")
+	outputDir.set("$buildDir/generated-sources")
+
+	apiPackage.set("orion.timescheduler.api")
+	modelPackage.set("orion.timescheduler.model")
+	invokerPackage.set("orion.timescheduler")
+
+	configOptions.set([
+			dateLibrary       : "java8",
+			interfaceOnly     : "true",
+			reactive          : "true",
+			useBeanValidation : "true",
+			useSpringBoot3    : "true"
+	])
+}
+
+sourceSets {
+	main {
+		java {
+			srcDir "$buildDir/generated-sources/src/main/java"
+		}
+	}
+}
+
+tasks.named('compileJava') {
+	dependsOn tasks.named('openApiGenerate')
 }
 
 tasks.named('test') {

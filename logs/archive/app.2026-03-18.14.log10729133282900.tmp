@@ -1,0 +1,8 @@
+2026-03-18 15:49:43.760 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-18 15:49:43.789 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-18 15:49:46.325 INFO  [main] o.s.b.w.e.netty.NettyWebServer - Netty started on port 8080 (http)
+2026-03-18 15:49:46.344 INFO  [main] o.TemenosApp.TemenosAppApplication - Started TemenosAppApplication in 10.299 seconds (process running for 11.612)
+2026-03-18 15:50:42.840 INFO  [reactor-http-nio-6] o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 236 ms
+2026-03-18 15:51:55.704 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.netty.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-18 15:51:55.707 INFO  [netty-shutdown] o.s.b.w.e.netty.GracefulShutdown - Graceful shutdown complete
+2026-03-18 15:51:57.770 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
