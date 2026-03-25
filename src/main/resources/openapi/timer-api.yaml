@@ -238,6 +238,9 @@ components:
         - timerId
         - created
         - delay
+        - status
+        - attempts
+        - executeAt
       properties:
         timerId:
           $ref: '#/components/schemas/TimerId'
@@ -245,6 +248,23 @@ components:
           $ref: '#/components/schemas/CreatedTimestamp'
         delay:
           $ref: '#/components/schemas/Delay'
+        status:
+          type: string
+          description: Current timer status
+          readOnly: true
+          example: PENDING
+        attempts:
+          type: integer
+          format: int32
+          description: Number of processing attempts
+          readOnly: true
+          example: 0
+        executeAt:
+          type: integer
+          format: int64
+          description: Scheduled execution timestamp in milliseconds
+          readOnly: true
+          example: 1710000030000
 
     TimerList:
       type: array
